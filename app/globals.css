@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+
+:root {
+  --gold-400: #D4AF37;
+  --gold-500: #C5A028;
+  --gold-600: #B49018;
+  --dark: #050505;
+  --off-white: #e5e5e5;
+}
+
+body {
+  color: var(--off-white);
+  background: var(--dark);
+  font-family: var(--font-inter), sans-serif;
+  overflow-x: hidden;
+}
+
+::selection {
+  background-color: var(--gold-500);
+  color: #000;
+}
+
+@layer utilities {
+  .text-gold-400 { color: var(--gold-400); }
+  .text-gold-500 { color: var(--gold-500); }
+  .bg-gold-500 { background-color: var(--gold-500); }
+  .bg-dark { background-color: var(--dark); }
+  .border-gold-500 { border-color: var(--gold-500); }
+  
+  .font-serif { font-family: var(--font-playfair), serif; }
+  .font-sans { font-family: var(--font-inter), sans-serif; }
+  
+  /* Hides scrollbar for clean look */
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+}
+
+/* Marquee Animation */
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.animate-marquee {
+  animation: marquee 30s linear infinite;
+}
+
+html { scroll-behavior: smooth; }
